@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="A personal, searchable home for your record collection.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Älpyt — Record Library</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Älpyt home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-name">Älpyt</span>
+        </a>
+
+        <div class="nav-label">YOUR SPACE</div>
+        <nav class="primary-nav">
+          <button class="nav-item active" type="button" data-view="library">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16M4 12h16M4 18.5h16"/></svg>
+            <span>My records</span>
+            <span class="nav-count" id="nav-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="insights">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m8 10V5m8 14v-7"/></svg>
+            <span>Collection insights</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-note">
+            <span class="privacy-icon" aria-hidden="true">⌁</span>
+            <div><strong>Your collection, yours.</strong><p>Saved on this device. Never uploaded.</p></div>
+          </div>
+          <button class="profile-button" id="connect-button" type="button">
+            <span class="profile-avatar">h</span>
+            <span class="profile-copy"><strong>hessupo</strong><small>Discogs account</small></span>
+            <span class="profile-status" aria-label="Not connected"></span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true"><span></span></span>
+            <span class="brand-name">Älpyt</span>
+          </div>
+          <label class="global-search" for="search-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="search-input" type="search" placeholder="Search artist, album, label…" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <div class="top-actions">
+            <button class="button button-dark sync-button" id="sync-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+              <span>Sync Discogs</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="page-section" id="library-view">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL PRESSING ROOM</div>
+              <h1>Your records,<br class="mobile-break"> <em>in rotation.</em></h1>
+              <p class="welcome-subtitle">Ne levyt, kun löytyy hyllystä</p>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="art-sun"></div><div class="art-record"><div class="art-label"></div></div>
+              <span class="art-spark art-spark-one">✳</span><span class="art-spark art-spark-two">✳</span>
+            </div>
+          </div>
+
+          <div class="stats-row" aria-label="Collection summary">
+            <article class="stat-card stat-card-primary">
+              <span class="stat-label">IN YOUR CRATES</span>
+              <div class="stat-value"><strong id="stat-records">0</strong><span>records</span></div>
+              <div class="stat-foot"><span class="stat-mark">↗</span> Keep the good ones spinning</div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">SOUNDS LIKE</span>
+              <div class="stat-value"><strong id="stat-genres">0</strong><span>genres & styles</span></div>
+              <div class="stat-foot"><span class="genre-dots"><i></i><i></i><i></i></span> A collection with range</div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">ON THE SHELF</span>
+              <div class="stat-value"><strong id="stat-formats">0</strong><span>formats</span></div>
+              <div class="stat-foot"><span class="vinyl-mini" aria-hidden="true">◉</span> Every spin has a home</div>
+            </article>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">THE COLLECTION</div>
+              <h2>All records <span class="heading-count" id="heading-count">0</span></h2>
+            </div>
+            <div class="view-actions">
+              <button class="text-button" id="clear-filters" type="button" hidden>Clear filters</button>
+              <button class="button button-outline" id="collection-connect" type="button">Connect Discogs <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+
+          <div class="filters-row">
+            <label class="filter-select"><span class="sr-only">Filter by genre or style</span><select id="genre-filter"><option value="">All genres & styles</option></select><span class="select-chevron">⌄</span></label>
+            <label class="filter-select"><span class="sr-only">Filter by format</span><select id="format-filter"><option value="">All formats</option></select><span class="select-chevron">⌄</span></label>
+            <label class="filter-select"><span class="sr-only">Filter by decade</span><select id="decade-filter"><option value="">Any decade</option></select><span class="select-chevron">⌄</span></label>
+            <label class="sort-select"><span>Sort by</span><select id="sort-select"><option value="added">Recently added</option><option value="artist">Artist A–Z</option><option value="title">Album A–Z</option><option value="year-new">Year: newest</option><option value="year-old">Year: oldest</option></select></label>
+          </div>
+
+          <div class="results-meta"><span id="results-summary">Your library is ready when you are.</span><span class="results-view-label">ALBUM VIEW</span></div>
+          <div class="record-grid" id="record-grid"></div>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-illustration" aria-hidden="true"><div class="empty-record"><i></i></div><span>♪</span></div>
+            <p class="eyebrow">THE FIRST SPIN</p>
+            <h3>Your collection starts here.</h3>
+            <p>Connect your Discogs collection to bring your records into one easy-to-search library. Your music stays right here on this device.</p>
+            <div class="empty-actions">
+              <button class="button button-dark" id="empty-connect" type="button">Connect Discogs <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section insights-view" id="insights-view" hidden>
+          <div class="insights-intro">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> THE BIG PICTURE</div>
+            <h1>Collection <em>notes.</em></h1>
+            <p class="welcome-subtitle">A few ways to get to know what you love.</p>
+          </div>
+          <div class="insights-summary">
+            <div><span class="stat-label">RECORDS COLLECTED</span><strong id="insight-total">0</strong></div>
+            <div><span class="stat-label">UNIQUE ARTISTS</span><strong id="insight-artists">0</strong></div>
+            <div><span class="stat-label">YEARS SPANNED</span><strong id="insight-years">—</strong></div>
+          </div>
+          <div class="insights-panels">
+            <article class="insight-panel"><div class="panel-top"><div><div class="eyebrow">YOUR SONIC DNA</div><h2>Genres & styles</h2></div><span class="panel-icon">✳</span></div><div id="genre-chart" class="bar-list"></div></article>
+            <article class="insight-panel"><div class="panel-top"><div><div class="eyebrow">THE DECADES</div><h2>Years in music</h2></div><span class="panel-icon">◷</span></div><div id="decade-chart" class="bar-list"></div></article>
+          </div>
+          <div class="insights-panels insights-panels-single">
+            <article class="insight-panel"><div class="panel-top"><div><div class="eyebrow">WHAT'S IN THE CRATE</div><h2>Formats</h2></div><span class="panel-icon">◉</span></div><div id="format-chart" class="bar-list bar-list-horizontal"></div></article>
+          </div>
+          <div class="insights-empty" id="insights-empty" hidden>
+            <span class="empty-record"><i></i></span><h3>Nothing to count just yet.</h3>
+            <p>Sync your Discogs collection and your insights will show up here.</p>
+            <button class="button button-dark" id="insights-connect" type="button">Connect Discogs</button>
+          </div>
+        </section>
+
+        <footer class="app-footer"><span>Made for the love of the long play.</span><span>LOCAL-FIRST · ALWAYS YOURS</span></footer>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-item active" type="button" data-view="library"><span>▤</span>Library</button>
+      <button class="mobile-nav-item" type="button" data-view="insights"><span>◷</span>Insights</button>
+      <button class="mobile-nav-item" type="button" id="mobile-connect"><span>↻</span>Discogs</button>
+    </nav>
+
+    <dialog class="app-dialog" id="connect-dialog" aria-labelledby="connect-title">
+      <form class="dialog-content" id="connect-form">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+        <div class="dialog-symbol">◉</div>
+        <div class="eyebrow">CONNECT YOUR CRATES</div>
+        <h2 id="connect-title">Bring your collection<br><em>into the room.</em></h2>
+        <p class="dialog-description">Connect read-only with a Discogs personal access token. Älpyt only reads your collection; it will never add, remove, rate, or edit releases on Discogs. The token stays in memory for this tab only.</p>
+        <label class="field-label" for="discogs-username">Discogs username</label>
+        <input class="dialog-input" id="discogs-username" name="username" value="hessupo" autocomplete="username" required>
+        <label class="field-label" for="discogs-token">Personal access token</label>
+        <input class="dialog-input" id="discogs-token" name="token" type="password" autocomplete="off" required>
+        <p class="field-help">Create one in <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener noreferrer">Discogs developer settings ↗</a>. It is sent only to Discogs.</p>
+        <div class="dialog-error" id="connect-error" role="alert" hidden></div>
+        <button class="button button-dark dialog-submit" id="connect-submit" type="submit">Verify &amp; sync collection <span aria-hidden="true">↗</span></button>
+        <p class="dialog-footnote">We never save your token. Your records stay in this browser.</p>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog detail-dialog" id="record-dialog" aria-labelledby="record-dialog-title"></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
